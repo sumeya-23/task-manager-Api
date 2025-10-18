@@ -1,0 +1,230 @@
+                what is nest js?
+NestJS is a progressive Node.js framework for building efficient, scalable, and maintainable server-side applications.  
+
+                   How to create a nest file?
+  1.Install a nestjs 
+     npm install -g @nestjs/cli@latest
+
+   2. create file nest 
+       nest new priject name
+    3 choose package manager
+    4.open on vs code
+    code filename
+
+How create Module ?
+    nest g  module moduleName 
+    
+How create controller?
+   nest g controller controllerName
+    
+  How to create service?
+    nest g service serviceName
+    
+   
+              Main Concepts
+
+1. Modules: Group related components (controllers, providers, services).
+    
+    @Module({
+  imports: [],
+  controllers: [UserController],
+  providers: [UserService],
+})
+export class UserModule {}
+
+
+
+
+2 Controllers: Handle incoming requests and return responses.
+- Routes are defined using decorators like `@Get()`, `@Post()`, etc.
+    
+Example:
+
+@Controller('users')
+export class UserController {
+  @Get()
+  getAllUsers() {
+    return 'List of users';
+  
+}
+
+3 Providers / Services: - Contain business logic and data handling.
+- Injectable into controllers or other providers using **Dependency Injection (DI)**.
+
+@Injectable()
+export class UserService {
+  findAll() {
+    return ['User1', 'User2'];
+  }
+
+
+            what is the difference between provider and service?
+
+In NestJS, a service is a type of provider.  
+All services are providers, but not all providers are services.
+
+                         What is a Provider?
+A Provider is any class in NestJS that can be injected (used) somewhere else using Dependency Injection (DI).
+
+Providers can include:
+
+- Services
+- Repositories
+- Factories
+- Helpers
+- Custom classes
+
+NestJS uses providers to **share logic or data between different parts** of your app.
+
+@Injectable()
+export class LoggerProvider {
+  log(message: string) {
+    console.log('LOG:', message);
+  }
+}
+You can inject it anywhere:
+
+`constructor(private readonly logger: LoggerProvider) {}`
+
+So, the concept of “provider” is general — anything you can provide to other parts of the app.
+
+       What is a Service?
+
+A Service is simply a provider that holds business logic.
+
+For example:
+
+- Handling user registration
+    
+- Processing payments
+    
+- Managing database operations
+    
+
+Example:
+@Injectable()
+export class UserService {
+  getAllUsers() {
+    return ['Alice', 'Bob'];
+  }}
+
+       Analogy
+
+Imagine a restaurant🍽️:
+
+- The provider is anyone who provides something (chef, waiter, cleaner, supplier).
+    
+- The service is specifically the chef — who handles the core job: making food (business logic).
+    
+
+So, a service is a specific kind of provider focused on “doing the work.”
+
+
+Decorators**: Special TypeScript annotations used to define routes, inject services, and more 
+
+Decorators 
+Decorators   are a key feature of NestJS — they define metadata for classes and methods.
+
+
+| Decorator                         | Purpose                             |
+| --------------------------------- | ----------------------------------- |
+| `@Controller()`                   | Defines a controller class          |
+| `@Get()`, `@Post()`               | Defines route handlers              |
+| `@Injectable()`                   | Marks a class as a provider/service |
+| `@Module()`                       | Defines a module                    |
+| `@Body()`, `@Param()`, `@Query()` | Extracts request data               |
+
+
+       What is a DTO?
+
+DTO  stands for Data Transfer Object.  
+It is a TypeScript class that defines **how data should be sent or received** between the client and the server.
+
+ In simpler terms:  
+A DTO is a blueprint for data — it tells your backend what data to expect and what format it should be in.
+
+---
+
+           Why Use DTOs?
+
+1. ✅ Validation– You can validate incoming data before processing it.
+    
+2. ✅ Type Safety – It defines expected data types clearly.
+    
+3. ✅ Security – It prevents users from sending unwanted or extra data.
+    
+4. ✅ Clean Code – Keeps your controller logic organized and readable.
+
+
+what is the use of @Query, @Param, @Body?
+
+These are important decorators in **NestJS** used to handle **incoming HTTP requests** and extract different types of data from them.
+
+Let’s break them down clearly 👇
+
+---
+
+### 🧩 `@Body()`
+
+**Purpose:**  
+Extracts data from the **request body** (the JSON or form data sent by the client).  
+Used mainly in **POST, PUT, or PATCH** requests.
+
+**Example:**
+
+@Post()
+createTask(@Body() createTaskDto: CreateTaskDto) {
+  return this.taskService.createTask(createTaskDto);
+}
+
+
+→ The `@Body()` decorator gives you access to that object inside your controller.
+
+---
+
+### 🔑 `@Param()`
+
+**Purpose:**  
+Extracts **route parameters** (values from the URL path).  
+Used when you define dynamic segments like `/tasks/:id`.
+
+**Example:**
+
+@Post()
+createTask(@Body() createTaskDto: CreateTaskDto) {
+  return this.taskService.createTask(createTaskDto);
+}
+
+
+If the client requests:
+
+`GET /tasks/123`
+
+→ `@Param('id')` will return `"123"`.
+
+---
+
+### 🔍 `@Query()`
+
+**Purpose:**  
+Extracts **query parameters** (values from the URL after the `?`).  
+Used in **GET** requests for filtering, searching, or pagination.
+
+**Example:**
+
+@Get()
+getTasks(@Query('status') status: string, @Query('search') search: string) {
+  return this.taskService.getTasks(status, search);
+}
+
+
+If the client requests:
+
+`GET /tasks?status=done&search=nestjs`
+
+→ `@Query('status')` is `"done"`  
+→ `@Query('search')` is `"nestjs"`
+
+
+
+}
